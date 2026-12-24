@@ -1,4 +1,4 @@
-# Mamon-Stack Starter
+# Industry Directory and Job Listings using Mamon-Stack
 
 MariaDB, [Mortred](https://github.com/eyszu/mortred), [Nunjucks](https://github.com/mozilla/nunjucks) Stack
 
@@ -32,3 +32,6 @@ Didn't test:
 - Expired or reused links, wrong passwords or the rate limit
 - Whether the old session cookie stops working after logout
 - Production setup with HTTPS and nginx
+
+---
+<img width="1672" height="941" alt="Mamon Stack Bakery Poster" src="https://github.com/user-attachments/assets/d8d34ff4-ae8a-45fd-b1be-42abd660efff" />
