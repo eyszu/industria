@@ -1,9 +1,36 @@
 {% extends "layout.njk" %}
 {% block content %}
-<h1>Write post</h1>
+
+<h1 class="mb-4">Write post</h1>
+
 <form method="post" action="/posts">
-  <label>Title <input name="title" maxlength="160" value="{{ title }}" required></label>
-  <label>Body <textarea name="body" rows="10" maxlength="10000" required>{{ body }}</textarea></label>
-  <button>Publish</button>
+
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input
+      type="text"
+      class="form-control"
+      id="title"
+      name="title"
+      maxlength="160"
+      value="{{ title }}"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="body">Body</label>
+    <textarea
+      class="form-control"
+      id="body"
+      name="body"
+      rows="10"
+      maxlength="10000"
+      required>{{ body }}</textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Publish</button>
+  <a href="/" class="btn btn-link">Cancel</a>
+
 </form>
+
 {% endblock %}

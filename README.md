@@ -33,5 +33,8 @@ Didn't test:
 - Whether the old session cookie stops working after logout
 - Production setup with HTTPS and nginx
 
+### UI
+- uses bootstrap4: https://www.w3schools.com/bootstrap4/bootstrap_get_started.asp
+
 ---
 <img width="1672" height="941" alt="Mamon Stack Bakery Poster" src="https://github.com/user-attachments/assets/d8d34ff4-ae8a-45fd-b1be-42abd660efff" />

@@ -1,9 +1,36 @@
 {% extends "layout.njk" %}
 {% block content %}
-<h1>Log in</h1>
-<form method="post">
-  <label>Email <input type="email" name="email" value="{{ email }}" required></label>
-  <label>Password <input type="password" name="password" required></label>
-  <button>Log in</button>
+
+<h1 class="mb-4">Log in</h1>
+
+<form method="post" action="/login">
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input
+      type="email"
+      class="form-control"
+      id="email"
+      name="email"
+      value="{{ email }}"
+      autocomplete="email"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input
+      type="password"
+      class="form-control"
+      id="password"
+      name="password"
+      autocomplete="current-password"
+      required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Log in</button>
+  <a href="/register" class="btn btn-link">Need an account? Register</a>
+
 </form>
+
 {% endblock %}

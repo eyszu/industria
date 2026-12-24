@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "bun --watch src/app.js",
     "start": "bun src/app.js",
-    "db:init": "bun src/init-db.js"
+    "db:init": "bun src/init-db.js",
+    "dev:nodemon": "nodemon --exec \"bun run dev\""
   },
   "dependencies": {
     "mortred": "^1.0.0",

@@ -1,9 +1,28 @@
 {% extends "layout.njk" %}
 {% block content %}
-<h1>Latest posts</h1>
+
+<h1 class="mb-4">Latest posts</h1>
+
 {% for p in posts %}
-  <article><h2><a href="/posts/{{ p.id }}">{{ p.title }}</a></h2><small>{{ p.name }}, {{ p.created_at.toDateString() }}</small></article>
+  <article class="card mb-3">
+    <div class="card-body">
+      <h2 class="card-title h4 mb-2">
+        <a href="/posts/{{ p.id }}" class="text-decoration-none">{{ p.title }}</a>
+      </h2>
+      <p class="card-subtitle text-muted small mb-0">
+        <span class="font-weight-bold">{{ p.name }}</span>
+        <span class="mx-1">·</span>
+        <time datetime="{{ p.created_at.toISOString() }}">
+          {{ p.created_at.toDateString() }}
+        </time>
+      </p>
+    </div>
+  </article>
 {% else %}
-  <p>No posts yet. Register, verify your email, then write the first one.</p>
+  <div class="alert alert-info" role="alert">
+    No posts yet. <a href="/register" class="alert-link">Register</a>,
+    verify your email, then write the first one.
+  </div>
 {% endfor %}
+
 {% endblock %}
