@@ -1,0 +1,10 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>Register</h1>
+<form method="post">
+  <label>Name <input name="name" maxlength="80" value="{{ name }}" required></label>
+  <label>Email <input type="email" name="email" value="{{ email }}" required></label>
+  <label>Password <input type="password" name="password" minlength="8" required></label>
+  <button>Register</button>
+</form>
+{% endblock %}

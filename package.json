@@ -1,0 +1,14 @@
+{
+  "name": "mortred-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/app.js",
+    "start": "bun src/app.js",
+    "db:init": "bun src/init-db.js"
+  },
+  "dependencies": {
+    "mortred": "^1.0.0",
+    "nunjucks": "^3.2.4"
+  }
+}

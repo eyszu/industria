@@ -1,0 +1,9 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>Latest posts</h1>
+{% for p in posts %}
+  <article><h2><a href="/posts/{{ p.id }}">{{ p.title }}</a></h2><small>{{ p.name }}, {{ p.created_at.toDateString() }}</small></article>
+{% else %}
+  <p>No posts yet. Register, verify your email, then write the first one.</p>
+{% endfor %}
+{% endblock %}

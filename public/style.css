@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; }
+body { font: 1rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
+nav { display: flex; gap: 1rem; align-items: center; border-bottom: 2px solid; padding-bottom: .5rem; }
+nav form { margin-left: auto; }
+label { display: block; margin-bottom: 1rem; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: .4rem; }
+button { font: inherit; padding: .3rem .8rem; }
+.error { border-left: 4px solid #c33; padding-left: .75rem; }
+.body { white-space: pre-wrap; }

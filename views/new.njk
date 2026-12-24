@@ -1,0 +1,9 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>Write post</h1>
+<form method="post" action="/posts">
+  <label>Title <input name="title" maxlength="160" value="{{ title }}" required></label>
+  <label>Body <textarea name="body" rows="10" maxlength="10000" required>{{ body }}</textarea></label>
+  <button>Publish</button>
+</form>
+{% endblock %}
