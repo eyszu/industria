@@ -1,0 +1,38 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1 class="h2 mb-3">Business dashboard</h1>
+<form method="post" action="/dashboard/business">
+  <label class="d-block">Business name <input class="form-control" name="name" value="{{ business.name }}" maxlength="120" required></label>
+  <label class="d-block">Category <input class="form-control" name="category" value="{{ business.category }}" maxlength="60" required></label>
+  <label class="d-block">City <input class="form-control" name="city" value="{{ business.city }}" maxlength="80" required></label>
+  <label class="d-block">Phone <input class="form-control" name="phone" value="{{ business.phone }}" maxlength="30" required></label>
+  <label class="d-block">About <textarea class="form-control" name="description" maxlength="2000" required>{{ business.description }}</textarea></label>
+  <button class="btn btn-primary">Save profile</button>
+</form>
+{% if business %}
+<p><a href="/business/{{ business.id }}">View public page</a></p>
+<h2 class="h4 mt-4">Products and services</h2>
+{% for l in listings %}
+  <form method="post" action="/dashboard/listings/{{ l.id }}/delete"><p>{{ l.name }}, {{ l.price | money }} <button class="btn btn-outline-danger btn-sm">Delete</button></p></form>
+{% endfor %}
+<form method="post" action="/dashboard/listings">
+  <label class="d-block">Type <select class="form-control" name="kind"><option>product</option><option>service</option></select></label>
+  <label class="d-block">Name <input class="form-control" name="name" maxlength="120" required></label>
+  <label class="d-block">Price (₱) <input class="form-control" type="number" name="price" min="0" step="0.01" required></label>
+  <button class="btn btn-primary">Add listing</button>
+</form>
+<h2 class="h4 mt-4">Jobs</h2>
+{% for j in jobs %}
+  <form method="post" action="/dashboard/jobs/{{ j.id }}/close"><p>{{ j.title }} {% if j.is_open %}<button class="btn btn-outline-secondary btn-sm">Close job</button>{% else %}(closed){% endif %}</p></form>
+{% endfor %}
+<form method="post" action="/dashboard/jobs">
+  <label class="d-block">Job title <input class="form-control" name="title" maxlength="120" required></label>
+  <label class="d-block">Salary <input class="form-control" name="salary" maxlength="80" required></label>
+  <label class="d-block">Description <textarea class="form-control" name="description" maxlength="5000" required></textarea></label>
+  <button class="btn btn-primary">Post job</button>
+</form>
+<h2 class="h4 mt-4">Applicants</h2>
+{% for a in applicants %}<article class="card card-body mb-2">{{ a.name }} ({{ a.email }}) for {{ a.title }}<p class="body">{{ a.message }}</p></article>
+{% else %}<p>No applications yet.</p>{% endfor %}
+{% endif %}
+{% endblock %}

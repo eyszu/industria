@@ -1,0 +1,6 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1 class="h2 mb-3">Job openings</h1>
+{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.id }}">{{ j.title }}</a><br>{{ j.name }}, {{ j.city }}. {{ j.salary }}</article>
+{% else %}<p>No openings right now.</p>{% endfor %}
+{% endblock %}

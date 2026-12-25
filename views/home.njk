@@ -1,28 +1,12 @@
 {% extends "layout.njk" %}
 {% block content %}
-
-<h1 class="mb-4">Latest posts</h1>
-
-{% for p in posts %}
-  <article class="card mb-3">
-    <div class="card-body">
-      <h2 class="card-title h4 mb-2">
-        <a href="/posts/{{ p.id }}" class="text-decoration-none">{{ p.title }}</a>
-      </h2>
-      <p class="card-subtitle text-muted small mb-0">
-        <span class="font-weight-bold">{{ p.name }}</span>
-        <span class="mx-1">·</span>
-        <time datetime="{{ p.created_at.toISOString() }}">
-          {{ p.created_at.toDateString() }}
-        </time>
-      </p>
-    </div>
-  </article>
-{% else %}
-  <div class="alert alert-info" role="alert">
-    No posts yet. <a href="/register" class="alert-link">Register</a>,
-    verify your email, then write the first one.
-  </div>
-{% endfor %}
-
+<h1 class="h2 mb-3">Find a business</h1>
+<form class="form-row align-items-end mb-3">
+  <label class="col-md-6">Business, product or service <input class="form-control" name="q" value="{{ q }}"></label>
+  <label class="col-md-4">City <input class="form-control" name="city" value="{{ city }}"></label>
+  <div class="col-md-2 mb-2"><button class="btn btn-primary btn-block">Search</button></div>
+</form>
+{% for b in results %}
+  <article class="card card-body mb-2"><a href="/business/{{ b.id }}">{{ b.name }}</a><br>{{ b.category }} in {{ b.city }}, {{ b.phone }}</article>
+{% else %}<p>No businesses found. Try another word or city.</p>{% endfor %}
 {% endblock %}

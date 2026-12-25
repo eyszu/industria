@@ -1,12 +1,11 @@
 {
-  "name": "mortred-blog",
+  "name": "mortred-yellowpages",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "bun --watch src/app.js",
     "start": "bun src/app.js",
-    "db:init": "bun src/init-db.js",
-    "dev:nodemon": "nodemon --exec \"bun run dev\""
+    "migrate": "bun src/migrate.js"
   },
   "dependencies": {
     "mortred": "^1.0.0",

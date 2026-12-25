@@ -22,7 +22,7 @@ export async function endSession(req, res) {
 export async function loadUser(req, res, next) {
   const sid = req.cookies.sid
   if (sid) {
-    const [user] = await db`SELECT u.id, u.name FROM sessions s JOIN users u ON u.id = s.user_id
+    const [user] = await db`SELECT u.id, u.name, u.role FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.id = ${hash(sid)} AND s.expires_at > NOW() AND u.is_verified = 1`
     res.locals.user = req.user = user
   }
