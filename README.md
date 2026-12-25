@@ -5,10 +5,16 @@ MariaDB, [Mortred](https://github.com/eyszu/mortred), [Nunjucks](https://github.
 Needs Bun 1.4+ and MariaDB.
 
 ```sh
-sudo mariadb -e "CREATE DATABASE mortred_blog; CREATE USER 'blog'@'127.0.0.1' IDENTIFIED BY 'change-me'; CREATE USER 'blog'@'localhost' IDENTIFIED BY 'change-me'; GRANT ALL ON mortred_blog.* TO 'blog'@'127.0.0.1'; GRANT ALL ON mortred_blog.* TO 'blog'@'localhost';"
+# fresh setup only
+sudo mariadb -e "CREATE DATABASE industria;"
+sudo mariadb -e "CREATE USER 'asyong'@'127.0.0.1' IDENTIFIED BY 'asyong';"
+sudo mariadb -e "CREATE USER 'asyong'@'localhost' IDENTIFIED BY 'asyong';"
+sudo mariadb -e "GRANT ALL ON industria.* TO 'asyong'@'127.0.0.1';"
+sudo mariadb -e "GRANT ALL ON industria.* TO 'asyong'@'localhost';"
+
 cp .env.example .env
 bun install
-bun run db:init
+bun run migrate
 bun run dev
 ```
 

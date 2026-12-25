@@ -1,6 +1,6 @@
 {% extends "layout.njk" %}
 {% block content %}
 <h1 class="h2 mb-3">My applications</h1>
-{% for a in applications %}<article class="card card-body mb-2">{% if a.is_open %}<a href="/jobs/{{ a.id }}">{{ a.title }}</a>{% else %}{{ a.title }} (closed){% endif %}, {{ a.name }}</article>
+{% for a in applications %}<article class="card card-body mb-2">{% if a.is_open %}<a href="/jobs/{{ a.public_id }}">{{ a.title }}</a>{% else %}{{ a.title }} (closed){% endif %}, {{ a.name }}</article>
 {% else %}<p>No applications yet. <a href="/jobs">Browse jobs</a>.</p>{% endfor %}
 {% endblock %}

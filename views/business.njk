@@ -7,6 +7,6 @@
 {% for l in listings %}<article class="card card-body mb-2">{{ l.name }} ({{ l.kind }}): <strong>{{ l.price | money }}</strong></article>
 {% else %}<p>Nothing listed yet.</p>{% endfor %}
 <h2 class="h4 mt-4">Open jobs</h2>
-{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.id }}">{{ j.title }}</a></article>
+{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a></article>
 {% else %}<p>No openings.</p>{% endfor %}
 {% endblock %}

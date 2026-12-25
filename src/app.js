@@ -16,6 +16,7 @@ views.addFilter('money', n => '₱' + Number(n).toLocaleString('en-PH', { minimu
 app.engine((view, context) => views.render(view + '.njk', context))
 app.use(mortred.logger())
 app.use('/assets', mortred.static('public'))
+app.use(mortred.rateLimit({ name: 'site', windowMs: 60_000, max: 120 }))
 app.use(sameOrigin)
 app.use(mortred.urlencoded())
 app.use(loadUser)

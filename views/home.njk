@@ -7,6 +7,6 @@
   <div class="col-md-2 mb-2"><button class="btn btn-primary btn-block">Search</button></div>
 </form>
 {% for b in results %}
-  <article class="card card-body mb-2"><a href="/business/{{ b.id }}">{{ b.name }}</a><br>{{ b.category }} in {{ b.city }}, {{ b.phone }}</article>
+  <article class="card card-body mb-2"><a href="/business/{{ b.public_id }}">{{ b.name }}</a><br>{{ b.category }} in {{ b.city }}, {{ b.phone }}</article>
 {% else %}<p>No businesses found. Try another word or city.</p>{% endfor %}
 {% endblock %}

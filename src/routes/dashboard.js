@@ -17,7 +17,7 @@ function read(req, limits) {
 
 dashboard.get('/', async (req, res) => {
   if (req.user.role === 'seeker') {
-    const applications = await db`SELECT j.id, j.title, j.is_open, b.name FROM applications a
+    const applications = await db`SELECT j.public_id, j.title, j.is_open, b.name FROM applications a
       JOIN jobs j ON j.id = a.job_id JOIN businesses b ON b.id = j.business_id
       WHERE a.user_id = ${req.user.id} ORDER BY a.id DESC`
     return res.render('seeker', { applications })
@@ -40,8 +40,8 @@ dashboard.use((req, res, next) => {
 
 dashboard.post('/business', async (req, res) => {
   const b = read(req, { name: 120, category: 60, city: 80, phone: 30, description: 2000 })
-  await db`INSERT INTO businesses (user_id, name, category, city, phone, description)
-    VALUES (${req.user.id}, ${b.name}, ${b.category}, ${b.city}, ${b.phone}, ${b.description})
+  await db`INSERT INTO businesses (public_id, user_id, name, category, city, phone, description)
+    VALUES (${crypto.randomUUID()}, ${req.user.id}, ${b.name}, ${b.category}, ${b.city}, ${b.phone}, ${b.description})
     ON DUPLICATE KEY UPDATE name = VALUES(name), category = VALUES(category), city = VALUES(city),
       phone = VALUES(phone), description = VALUES(description)`
   res.redirect(303, '/dashboard')
@@ -57,24 +57,24 @@ dashboard.post('/listings', async (req, res) => {
   const l = read(req, { kind: 7, name: 120, price: 13 })
   if (!['product', 'service'].includes(l.kind) || !/^\d{1,10}(\.\d{1,2})?$/.test(l.price))
     throw new HttpError(422, 'Enter a valid type and price')
-  await db`INSERT INTO listings (business_id, kind, name, price)
-    VALUES (${await ownBusiness(req)}, ${l.kind}, ${l.name}, ${l.price})`
+  await db`INSERT INTO listings (public_id, business_id, kind, name, price)
+    VALUES (${crypto.randomUUID()}, ${await ownBusiness(req)}, ${l.kind}, ${l.name}, ${l.price})`
   res.redirect(303, '/dashboard')
 })
 
 dashboard.post('/listings/:id/delete', async (req, res) => {
-  await db`DELETE FROM listings WHERE id = ${req.params.id} AND business_id = ${await ownBusiness(req)}`
+  await db`DELETE FROM listings WHERE public_id = ${req.params.id} AND business_id = ${await ownBusiness(req)}`
   res.redirect(303, '/dashboard')
 })
 
 dashboard.post('/jobs', async (req, res) => {
   const j = read(req, { title: 120, salary: 80, description: 5000 })
-  await db`INSERT INTO jobs (business_id, title, salary, description)
-    VALUES (${await ownBusiness(req)}, ${j.title}, ${j.salary}, ${j.description})`
+  await db`INSERT INTO jobs (public_id, business_id, title, salary, description)
+    VALUES (${crypto.randomUUID()}, ${await ownBusiness(req)}, ${j.title}, ${j.salary}, ${j.description})`
   res.redirect(303, '/dashboard')
 })
 
 dashboard.post('/jobs/:id/close', async (req, res) => {
-  await db`UPDATE jobs SET is_open = 0 WHERE id = ${req.params.id} AND business_id = ${await ownBusiness(req)}`
+  await db`UPDATE jobs SET is_open = 0 WHERE public_id = ${req.params.id} AND business_id = ${await ownBusiness(req)}`
   res.redirect(303, '/dashboard')
 })

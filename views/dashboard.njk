@@ -10,10 +10,10 @@
   <button class="btn btn-primary">Save profile</button>
 </form>
 {% if business %}
-<p><a href="/business/{{ business.id }}">View public page</a></p>
+<p><a href="/business/{{ business.public_id }}">View public page</a></p>
 <h2 class="h4 mt-4">Products and services</h2>
 {% for l in listings %}
-  <form method="post" action="/dashboard/listings/{{ l.id }}/delete"><p>{{ l.name }}, {{ l.price | money }} <button class="btn btn-outline-danger btn-sm">Delete</button></p></form>
+  <form method="post" action="/dashboard/listings/{{ l.public_id }}/delete"><p>{{ l.name }}, {{ l.price | money }} <button class="btn btn-outline-danger btn-sm">Delete</button></p></form>
 {% endfor %}
 <form method="post" action="/dashboard/listings">
   <label class="d-block">Type <select class="form-control" name="kind"><option>product</option><option>service</option></select></label>
@@ -23,7 +23,7 @@
 </form>
 <h2 class="h4 mt-4">Jobs</h2>
 {% for j in jobs %}
-  <form method="post" action="/dashboard/jobs/{{ j.id }}/close"><p>{{ j.title }} {% if j.is_open %}<button class="btn btn-outline-secondary btn-sm">Close job</button>{% else %}(closed){% endif %}</p></form>
+  <form method="post" action="/dashboard/jobs/{{ j.public_id }}/close"><p>{{ j.title }} {% if j.is_open %}<button class="btn btn-outline-secondary btn-sm">Close job</button>{% else %}(closed){% endif %}</p></form>
 {% endfor %}
 <form method="post" action="/dashboard/jobs">
   <label class="d-block">Job title <input class="form-control" name="title" maxlength="120" required></label>

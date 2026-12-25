@@ -1,11 +1,11 @@
 {% extends "layout.njk" %}
 {% block content %}
 <h1 class="h2 mb-3">{{ job.title }}</h1>
-<p><a href="/business/{{ job.business_id }}">{{ job.business }}</a>, {{ job.city }}. {{ job.salary }}</p>
+<p><a href="/business/{{ job.business_public_id }}">{{ job.business }}</a>, {{ job.city }}. {{ job.salary }}</p>
 <p class="body">{{ job.description }}</p>
 {% if applied %}<p><strong>You applied for this job.</strong></p>
 {% elif user.role == 'seeker' %}
-  <form method="post" action="/jobs/{{ job.id }}/apply">
+  <form method="post" action="/jobs/{{ job.public_id }}/apply">
     <label class="d-block">Why you fit <textarea class="form-control" name="message" rows="6" maxlength="3000" required></textarea></label>
     <button class="btn btn-primary">Apply</button>
   </form>
