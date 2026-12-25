@@ -32,6 +32,7 @@ behind nginx with `trustProxy: 'loopback'`, and remove `NODE_ENV=development`.
 - Creating a post, viewing it and seeing it on the home page
 - Logout, and a 403 for a logout request with no matching origin
 - `blog` created as Aria, and the user marked verified with the link still saved
+- Behind nginx, set mortred({ trustProxy: 'loopback' }) in src/app.js. Otherwise all visitors share one rate limit.
 
 Didn't test:
 
