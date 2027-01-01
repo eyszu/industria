@@ -1,3 +1,5 @@
+<img width="1200" height="588" alt="industria" src="https://github.com/user-attachments/assets/73d06544-1451-4a7f-beed-5a34b5b6a0da" />
+
 # Industry Directory and Job Listings using Mamon-Stack
 
 MariaDB, [Mortred](https://github.com/eyszu/mortred), [Nunjucks](https://github.com/mozilla/nunjucks) Stack
