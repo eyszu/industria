@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "bun --watch src/app.js",
     "start": "bun src/app.js",
-    "migrate": "bun src/migrate.js"
+    "migrate": "bun src/migrate.js",
+    "admin": "bun src/make-admin.js",
+    "test": "bun test"
   },
   "dependencies": {
     "mortred": "^1.0.0",

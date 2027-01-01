@@ -1,0 +1,17 @@
+{% extends "layout.njk" %}
+{% from "_macros.njk" import input, select %}
+{% block content %}
+<h1 class="h2">{{ 'Edit job' if job.id else 'Post a job' }}</h1>
+{% if rule %}<div class="alert alert-warning">This region {{ 'requires' if rule.mode == 'block' else 'expects' }} a salary figure.</div>{% endif %}
+<form method="post" action="{{ action }}">
+  {{ input('Title', 'title', job.title, 'text', 'required maxlength="120"') }}
+  {{ select('Type', 'job_type', ['full-time','part-time','contract','internship'], job.job_type) }}
+  {{ select('Workplace', 'workplace', ['onsite','remote','hybrid'], job.workplace) }}
+  {{ input('Minimum monthly salary (₱)', 'salary_min', job.salary_min, 'number') }}{{ input('Maximum monthly salary (₱)', 'salary_max', job.salary_max, 'number') }}
+  {{ input('Salary note (optional)', 'salary', job.salary) }}{{ input('Skills, comma separated', 'skills', job.skills) }}
+  {{ input('External application link (optional)', 'apply_url', job.apply_url, 'url') }}
+  {{ input('Closing date (optional)', 'closes_on', job.closes_on | day, 'date') }}
+  <label class="d-block">Description <textarea class="form-control" name="description" rows="8" maxlength="5000" required>{{ job.description }}</textarea></label>
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

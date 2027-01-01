@@ -1,0 +1,7 @@
+{% if tab != 'jobs' %}<h2 class="h4">Businesses</h2>
+{% for b in results %}<article class="card card-body mb-2"><a href="/business/{{ b.public_id }}">{{ b.name }}</a>
+<span>{{ b.category }} in {{ b.city }}, {{ b.phone }}{% if b.rating %} · {{ b.rating }}★ ({{ b.reviews }}){% endif %}</span></article>
+{% else %}<p>No businesses match.</p>{% endfor %}{% endif %}
+{% if tab != 'businesses' %}<h2 class="h4 mt-3">Jobs</h2>
+{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a><span>{{ j.name }}, {{ j.city }} · {{ j.salary }}</span></article>
+{% else %}<p>No jobs match.</p>{% endfor %}{% endif %}

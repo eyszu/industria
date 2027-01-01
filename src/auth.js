@@ -33,7 +33,9 @@ export const requireUser = (req, res, next) => req.user ? next() : res.redirect(
 
 // Mortred has no CSRF protection, so reject form posts from other origins.
 export function sameOrigin(req, res, next) {
-  if (req.method === 'POST' && req.get('origin') !== new URL(process.env.APP_URL).origin)
+  // Stripe and one-click unsubscribe POSTs carry no Origin; each proves itself with a secret.
+  const external = req.path === '/stripe/webhook' || req.path.startsWith('/alerts/unsubscribe/')
+  if (req.method === 'POST' && !external && req.get('origin') !== new URL(process.env.APP_URL).origin)
     throw new HttpError(403, 'Cross-origin request blocked')
   return next()
 }

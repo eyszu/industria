@@ -1,0 +1,28 @@
+{% extends "layout.njk" %}
+{% from "_macros.njk" import input, select, button %}
+{% block content %}
+{% set root = '/dashboard/business/' + business.public_id %}
+<h1 class="h2">{{ business.name }}</h1>
+<p><a href="/business/{{ business.public_id }}">Public page</a>{% for s in stats %} · {{ s.type }}: {{ s.n }}{% endfor %}</p>
+<h2 class="h4">Jobs <a class="btn btn-sm btn-primary" href="{{ root }}/jobs/new">Post a job</a></h2>
+{% for j in jobs %}<div class="card card-body mb-2"><strong>{{ j.title }}</strong>
+<span>{% if not j.is_open %}filled{% else %}expires {{ j.expires_at | day }}{% endif %} · {{ j.status }} · {{ j.applications }} applications · {{ j.views }} views · {{ j.impressions }} impressions</span>
+<div><a class="btn btn-sm btn-outline-primary" href="/dashboard/jobs/{{ j.public_id }}">Edit</a>
+{% for a in ['fill','duplicate','renew','feature','delete'] %}{% if a != 'feature' or stripe %} {{ button('/dashboard/jobs/' + j.public_id + '/' + a, a) }}{% endif %}{% endfor %}</div></div>{% else %}<p>No jobs yet.</p>{% endfor %}
+<h2 class="h4 mt-4">Applicants</h2>
+<ul>{% for a in applicants %}<li><a href="/applications/{{ a.public_id }}">{{ a.name }} for {{ a.title }}</a> ({{ a.status }})</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
+<h2 class="h4 mt-4">Reviews</h2>
+{% for r in reviews %}<div class="card card-body mb-2">{{ r.rating }}★ {{ r.name }} ({{ r.kind }}): {{ r.body }}
+<form method="post" action="/dashboard/reviews/{{ r.public_id }}/respond">{{ input('Your response', 'response', r.response, 'text', 'required maxlength="2000"') }}<button class="btn btn-sm btn-outline-primary">Respond</button></form></div>{% else %}<p>None yet.</p>{% endfor %}
+<h2 class="h4 mt-4">Products and services</h2>
+{% for l in listings %}<p>{{ l.name }}, {{ l.price | money }} {{ button(root + '/listings/' + l.public_id + '/delete', 'Delete', 'danger') }}</p>{% endfor %}
+<form method="post" action="{{ root }}/listings">{{ select('Type', 'kind', ['product','service']) }}{{ input('Name', 'name', '', 'text', 'required') }}{{ input('Price (₱)', 'price', '', 'number', 'required min="0" step="0.01"') }}<button class="btn btn-primary">Add listing</button></form>
+<h2 class="h4 mt-4">Hours</h2><form method="post" action="{{ root }}/hours">
+{% for d in ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}<div class="form-row"><span class="col-3">{{ d }}</span><input class="form-control col" type="time" name="opens{{ loop.index0 }}" value="{{ (hours[loop.index0].opens or '') | truncate(5, true, '') }}"><input class="form-control col" type="time" name="closes{{ loop.index0 }}" value="{{ (hours[loop.index0].closes or '') | truncate(5, true, '') }}"></div>{% endfor %}
+<button class="btn btn-primary mt-2">Save hours</button></form>
+<h2 class="h4 mt-4">Photos (the first one can serve as your logo)</h2>
+{% for p in photos %}<img src="/photos/{{ p.public_id }}" alt="Business photo" class="img-thumbnail" style="max-width:160px">{% endfor %}
+<form method="post" action="{{ root }}/photos" enctype="multipart/form-data"><input type="file" name="photo" accept="image/png,image/jpeg" required> <button class="btn btn-primary">Upload</button></form>
+<h2 class="h4 mt-4">Profile</h2>
+{% set action = root %}{% set b = business %}{% include "_profile_form.njk" %}
+{% endblock %}

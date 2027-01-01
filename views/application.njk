@@ -1,0 +1,12 @@
+{% extends "layout.njk" %}
+{% from "_macros.njk" import button %}
+{% block content %}
+<h1 class="h2">{{ a.title }} at {{ a.business }}</h1>
+<p>{{ a.applicant }}{% if a.employer %} ({{ a.email }}){% endif %} · status: <strong>{{ a.status }}</strong>{% if a.resume %} · <a href="/resumes/{{ a.resume }}">Resume</a>{% endif %}</p>
+<p class="body">{{ a.message }}</p>
+{% if a.employer %}<p>{% for s in ['applied','screening','interview','hired','rejected'] %}{{ button('/applications/' + a.public_id + '/status', s, 'primary', 'status', s) }} {% endfor %}</p>{% endif %}
+<h2 class="h4">Messages</h2>
+{% for e in entries %}<div class="card card-body mb-2 {% if e.private %}bg-light{% endif %}"><strong>{{ e.name }}{% if e.private %} (private note){% endif %}</strong><span class="body">{{ e.body }}</span></div>{% endfor %}
+<form method="post" action="/applications/{{ a.public_id }}/messages"><textarea class="form-control" name="body" maxlength="3000" required aria-label="Message"></textarea>
+{% if a.employer %}<label class="d-block"><input type="checkbox" name="private" value="1"> Private note (the applicant cannot see it)</label>{% endif %}<button class="btn btn-primary">Send</button></form>
+{% endblock %}

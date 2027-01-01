@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Red Pages{% endblock %}</title>
+  <script defer src="/assets/app.js"></script>
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootswatch@4/dist/simplex/bootstrap.min.css">
 
@@ -25,7 +26,7 @@
         <ul class="navbar-nav mr-auto">
           <li class="nav-item"><a class="nav-link" href="/">Directory</a></li>
           <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
-          {% if user %}<li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>{% endif %}
+          {% if user %}<li class="nav-item"><a class="nav-link" href="/me">My account</a></li>{% if user.role != 'seeker' %}<li class="nav-item"><a class="nav-link" href="/dashboard">My businesses</a></li>{% endif %}{% if user.role == 'admin' %}<li class="nav-item"><a class="nav-link" href="/admin">Admin</a></li>{% endif %}{% endif %}
         </ul>
         {% if user %}
           <form method="post" action="/logout"><button class="btn btn-light btn-sm">Log out {{ user.name }}</button></form>

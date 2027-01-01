@@ -1,6 +1,15 @@
 {% extends "layout.njk" %}
+{% from "_macros.njk" import input %}
 {% block content %}
-<h1 class="h2 mb-3">My applications</h1>
-{% for a in applications %}<article class="card card-body mb-2">{% if a.is_open %}<a href="/jobs/{{ a.public_id }}">{{ a.title }}</a>{% else %}{{ a.title }} (closed){% endif %}, {{ a.name }}</article>
-{% else %}<p>No applications yet. <a href="/jobs">Browse jobs</a>.</p>{% endfor %}
+<h1 class="h2 mb-3">My account</h1>
+<h2 class="h4">Applications</h2>
+<ul>{% for a in applications %}<li><a href="/applications/{{ a.public_id }}">{{ a.title }}</a>, {{ a.name }} ({{ a.status }})</li>{% else %}<li>None yet. <a href="/jobs">Browse jobs</a>.</li>{% endfor %}</ul>
+<h2 class="h4">Saved jobs</h2><ul>{% for j in saved %}<li><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a></li>{% else %}<li>None.</li>{% endfor %}</ul>
+<h2 class="h4">Job alerts</h2><ul>{% for a in alerts %}<li>{{ a.q or 'any job' }} in {{ a.city or 'any city' }}, {{ a.frequency }}{% if not a.confirmed %} (unconfirmed){% endif %} <a href="/alerts/unsubscribe/{{ a.token }}">Remove</a></li>{% else %}<li>Create one from the Jobs page.</li>{% endfor %}</ul>
+<h2 class="h4">Profile</h2><form method="post" action="/me/profile">{{ input('Headline', 'headline', profile.headline) }}{{ input('City', 'city', profile.city) }}{{ input('Skills, comma separated', 'skills', profile.skills) }}<button class="btn btn-primary">Save</button></form>
+<h2 class="h4 mt-4">Resumes</h2><ul>{% for r in resumes %}<li><a href="/resumes/{{ r.public_id }}">{{ r.label }}</a></li>{% endfor %}</ul>
+<form method="post" action="/me/resumes" enctype="multipart/form-data">{{ input('Name this resume', 'label', '', 'text', 'required') }}
+<label class="d-block">Write it here <textarea class="form-control" name="content" rows="6" maxlength="8000"></textarea></label>
+<label class="d-block">or upload a PDF <input type="file" name="file" accept="application/pdf"></label><button class="btn btn-primary">Add resume</button></form>
+<p class="mt-4"><a href="/dashboard">Add or manage a business</a> (business accounts)</p>
 {% endblock %}

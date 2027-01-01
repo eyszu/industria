@@ -1,7 +1,7 @@
 import mortred from 'mortred'
 import { db } from '../db.js'
 import { token, startSession, endSession } from '../auth.js'
-import { field } from '../util.js'
+import { field, honeypot } from '../util.js'
 import { sendVerification } from '../mail.js'
 
 export const auth = mortred.Router()
@@ -13,6 +13,7 @@ auth.post('/register', limit('register'), async (req, res) => {
   const name = field(req, 'name'), email = field(req, 'email').toLowerCase()
   const password = req.body?.password
   const role = req.body?.role === 'business' ? 'business' : 'seeker'
+  honeypot(req)
   if (!name || name.length > 80 || email.length > 190 || !/^\S+@\S+\.\S+$/.test(email)
       || typeof password !== 'string' || password.length < 8)
     return res.status(422).render('register', { error: 'Enter a name, a valid email and a password of 8+ characters.', name, email })
@@ -48,7 +49,7 @@ auth.post('/login', limit('login'), async (req, res) => {
   if (!user.is_verified)
     return res.status(403).render('login', { error: 'Verify your email before logging in.', email })
   await startSession(res, user.id)
-  res.redirect(303, '/dashboard')
+  res.redirect(303, '/me')
 })
 
 auth.post('/logout', async (req, res) => {

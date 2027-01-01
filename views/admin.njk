@@ -1,0 +1,12 @@
+{% extends "layout.njk" %}
+{% from "_macros.njk" import input, select, button %}
+{% block content %}
+<h1 class="h2">Moderation</h1>
+<h2 class="h4">Reviews</h2>{% for r in reviews %}<div class="card card-body mb-2">{{ r.name }} ({{ r.kind }}): {{ r.body }}<div>{% for s in ['published','rejected'] %}{{ button('/admin/review/' + r.public_id, s, 'primary', 'status', s) }} {% endfor %}</div></div>{% else %}<p>Queue is empty.</p>{% endfor %}
+<h2 class="h4">Jobs</h2>{% for j in jobs %}<div class="card card-body mb-2">{{ j.title }}, {{ j.name }}<p class="body">{{ j.description }}</p><div>{% for s in ['published','rejected'] %}{{ button('/admin/job/' + j.public_id, s, 'primary', 'status', s) }} {% endfor %}</div></div>{% else %}<p>Queue is empty.</p>{% endfor %}
+<h2 class="h4">Claims</h2>{% for c in claims %}<div class="card card-body mb-2">{{ c.email }} claims {{ c.name }}: {{ c.proof }}<div>{% for s in ['approved','rejected'] %}{{ button('/admin/claim/' + c.id, s, 'primary', 'status', s) }} {% endfor %}</div></div>{% else %}<p>No claims.</p>{% endfor %}
+<h2 class="h4">Pay transparency rules</h2><ul>{% for r in rules %}<li>{{ r.region }}: {{ r.mode }}</li>{% endfor %}</ul>
+<form method="post" action="/admin/pay-rules">{{ input('Region', 'region', '', 'text', 'required') }}{{ select('Rule', 'mode', ['warn','block','off']) }}<button class="btn btn-primary">Save rule</button></form>
+<h2 class="h4 mt-4">Search terms</h2><ul>{% for t in terms %}<li>{{ t.term }}: {{ t.n }} searches, {{ t.empty }} with no results</li>{% endfor %}</ul>
+<h2 class="h4 mt-4">Add an unclaimed business</h2>{% set action = '/admin/businesses' %}{% set b = {} %}{% include "_profile_form.njk" %}
+{% endblock %}

@@ -1,6 +1,20 @@
 {% extends "layout.njk" %}
+{% from "_macros.njk" import input, select %}
 {% block content %}
-<h1 class="h2 mb-3">Job openings</h1>
-{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a><br>{{ j.name }}, {{ j.city }}. {{ j.salary }}</article>
-{% else %}<p>No openings right now.</p>{% endfor %}
+<h1 class="h2 mb-3">Jobs</h1>
+<form class="mb-3">{{ input('Describe the job you want', 'ask', ask, 'text', 'placeholder="remote analyst job in Manila"') }}<button class="btn btn-primary">Find</button></form>
+<details class="mb-3"><summary>Filters</summary><form>
+  {{ input('Keywords', 'q', query.q) }}{{ input('City', 'city', query.city) }}
+  {{ select('Type', 'type', ['full-time','part-time','contract','internship'], query.type, 'any') }}
+  {{ select('Workplace', 'workplace', ['onsite','remote','hybrid'], query.workplace, 'any') }}
+  {{ input('Minimum monthly salary (₱)', 'salary', query.salary, 'number') }}
+  {{ input('Closes on or before', 'closing', query.closing, 'date') }}
+  <label class="d-block">Category <select class="form-control" name="category"><option value="">any</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+  <button class="btn btn-primary">Filter</button></form></details>
+{% if recommended.length %}<h2 class="h4">Recommended for you</h2><ul>{% for j in recommended %}<li><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a>, {{ j.name }}</li>{% endfor %}</ul>{% endif %}
+{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a><span>{% if j.featured %}<span class="badge badge-warning">Featured</span> {% endif %}{{ j.name }}, {{ j.city }} · {{ j.salary }} · {{ j.job_type }}, {{ j.workplace }}</span></article>
+{% else %}<p>No openings match.</p>{% endfor %}
+{% if user %}<h2 class="h4 mt-4">Email me new matches</h2><form method="post" action="/alerts">
+  {{ input('Keywords', 'q', query.q) }}{{ input('City', 'city', query.city) }}{{ select('How often', 'frequency', ['daily','weekly']) }}
+  <button class="btn btn-outline-primary">Create alert</button></form>{% endif %}
 {% endblock %}

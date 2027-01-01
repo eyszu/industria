@@ -1,12 +1,17 @@
 {% extends "layout.njk" %}
 {% block content %}
-<h1 class="h2 mb-3">Find a business</h1>
-<form class="form-row align-items-end mb-3">
-  <label class="col-md-6">Business, product or service <input class="form-control" name="q" value="{{ q }}"></label>
-  <label class="col-md-4">City <input class="form-control" name="city" value="{{ city }}"></label>
-  <div class="col-md-2 mb-2"><button class="btn btn-primary btn-block">Search</button></div>
+<h1 class="h2 mb-3">Find a business or a job</h1>
+<form class="form-row mb-3" id="search" action="/">
+  <input type="hidden" name="lat" value="{{ query.lat }}"><input type="hidden" name="lng" value="{{ query.lng }}">
+  <label class="col-md-4">Search <input class="form-control" name="q" value="{{ q }}"></label>
+  <label class="col-md-3">City <input class="form-control" name="city" value="{{ city }}"></label>
+  <label class="col-md-2">Show <select class="form-control" name="tab">{% for t in ['all','businesses','jobs'] %}<option {% if t == tab %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  <label class="col-md-3">Category <select class="form-control" name="category"><option value="">any</option>{% for c in categories %}<option value="{{ c.id }}" {% if query.category == c.id + "" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+  <label class="col-md-3">Minimum rating <select class="form-control" name="rating"><option value="">any</option>{% for n in ['2','3','4'] %}<option {% if query.rating == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <label class="col-md-3">Highest price level <select class="form-control" name="price"><option value="">any</option>{% for n in ['1','2','3','4'] %}<option {% if query.price == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <label class="col-md-2">Radius (km) <input class="form-control" type="number" name="radius" value="{{ query.radius }}" min="1"></label>
+  <label class="col-md-2"><input type="checkbox" name="open" value="1" {% if query.open %}checked{% endif %}> Open now</label>
+  <div class="col-12"><button class="btn btn-primary">Search</button> <button type="button" class="btn btn-outline-secondary" id="near">Near me</button></div>
 </form>
-{% for b in results %}
-  <article class="card card-body mb-2"><a href="/business/{{ b.public_id }}">{{ b.name }}</a><br>{{ b.category }} in {{ b.city }}, {{ b.phone }}</article>
-{% else %}<p>No businesses found. Try another word or city.</p>{% endfor %}
+<div id="results">{% include "_results.njk" %}</div>
 {% endblock %}

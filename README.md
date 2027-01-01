@@ -19,29 +19,41 @@ bun run dev
 ```
 
 Open the exact `APP_URL` (form posts from another origin are blocked).
-The verification link is saved in `users.verification_link` and printed in the terminal.
+Running `bun run migrate` on an existing database upgrades it; back it up first.
+Make yourself an admin after registering: `bun run admin you@example.com`.
 
-Before production: send real mail (`src/mail.js`), add a "resend link" route, use HTTPS
-behind nginx with `trustProxy: 'loopback'`, and remove `NODE_ENV=development`.
+## Features
 
+- **Directory:** categories with sub-categories, hours, "open now", radius search, photos, map, claiming, products and services.
+- **Reviews:** customer, employee and applicant reviews, helpful/cool votes, owner replies, moderation.
+- **Jobs:** filters, plain-language search, recommendations, saved jobs, resumes (text or PDF), alerts with double opt-in.
+- **Employers:** post, edit, duplicate, fill, renew and delete jobs; applicant pipeline, private notes, messages; view and click counts.
+- **Admin:** review and job queue, claims, unclaimed listings, pay rules per region, search terms.
+- **SEO and payments:** JobPosting and LocalBusiness structured data, sitemap, Stripe Checkout (off unless configured).
 
-### Quick Docs
+## Simpler than the spec
 
-- Registering, including a repeat with the same email, which shows the same message
-- Login blocked with 403 before verification, and working after opening the verification link
-- Creating a post, viewing it and seeing it on the home page
-- Logout, and a 403 for a logout request with no matching origin
-- `blog` created as Aria, and the user marked verified with the link still saved
-- Behind nginx, set mortred({ trustProxy: 'loopback' }) in src/app.js. Otherwise all visitors share one rate limit.
+- Search is MariaDB substring matching, not Elasticsearch, and results are not ranked by relevance.
+- Recommendations and plain-language search are fixed rules, not AI.
+- No Redis (sessions are in MariaDB) and no reCAPTCHA (hidden honeypot field and rate limits).
+- One map per business; no map of all search results. No geocoding: owners type latitude and longitude.
+- Messages do not send email notifications and are not real time.
 
-Didn't test:
+## Before production
 
-- Expired or reused links, wrong passwords or the rate limit
-- Whether the old session cookie stops working after logout
-- Production setup with HTTPS and nginx
+- `src/mail.js` only prints to the terminal. Connect a mail provider.
+- Use HTTPS behind nginx, set `TRUST_PROXY=loopback`, remove `NODE_ENV=development`.
+- Back up `uploads/` along with the database.
+- The scheduler and rate limiter run per process, so do not cluster without changing them.
+- Try Stripe in test mode; it has not been run against the real service.
+
+## Tests
+
+With the server running and `.env` pointing at a **throwaway** database: `bun run test`.
 
 ### UI
-- uses bootstrap4: https://www.w3schools.com/bootstrap4/bootstrap_get_started.asp
+- uses bootstrap4
 
 ---
+
 <img width="1672" height="941" alt="Mamon Stack Bakery Poster" src="https://github.com/user-attachments/assets/d8d34ff4-ae8a-45fd-b1be-42abd660efff" />

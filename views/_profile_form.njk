@@ -1,0 +1,11 @@
+<form method="post" action="{{ action }}">
+  {{ input('Business name', 'name', b.name, 'text', 'required maxlength="120"') }}
+  {{ input('Category', 'category', b.category, 'text', 'required maxlength="60" list="cats"') }}
+  {{ input('Parent category (optional, for a new category)', 'parent', '', 'text', 'list="cats"') }}
+  <datalist id="cats">{% for c in categories %}<option value="{{ c.name }}">{% endfor %}</datalist>
+  {{ input('City', 'city', b.city, 'text', 'required') }}{{ input('Region', 'region', b.region) }}{{ input('Street address', 'address', b.address) }}
+  {{ input('Phone', 'phone', b.phone, 'text', 'required') }}{{ input('Email', 'email', b.email, 'email') }}{{ input('Website', 'website', b.website, 'url') }}
+  {{ input('Latitude', 'lat', b.lat) }}{{ input('Longitude', 'lng', b.lng) }}{{ input('Price level, 1 to 4', 'price_level', b.price_level, 'number', 'min="1" max="4"') }}
+  <label class="d-block">About <textarea class="form-control" name="description" maxlength="2000" required>{{ b.description }}</textarea></label>
+  <button class="btn btn-primary">Save</button>
+</form>

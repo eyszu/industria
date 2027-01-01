@@ -1,12 +1,30 @@
 {% extends "layout.njk" %}
+{% from "_macros.njk" import button %}
 {% block content %}
-<h1 class="h2 mb-3">{{ business.name }}</h1>
-<p>{{ business.category }} in {{ business.city }}, {{ business.phone }}</p>
+<script type="application/ld+json">{{ jsonld | safe }}</script>
+<h1 class="h2 mb-2">{{ business.name }}{% if rating %} <small>{{ rating }}★</small>{% endif %}</h1>
+<p>{{ business.category }} · {{ business.address }} {{ business.city }}{% if business.price_level %} · price level {{ business.price_level }}{% endif %}</p>
+<p>{% for kind in ['phone','website','email','directions'] %}{% if kind == 'directions' or business[kind] %}<a class="btn btn-sm btn-outline-primary mr-1" href="/go/{{ business.public_id }}/{{ kind }}" rel="nofollow">{{ kind }}</a>{% endif %}{% endfor %}
+<a href="#jobs">View jobs at this business ({{ jobs.length }})</a></p>
 <p class="body">{{ business.description }}</p>
+{% for p in photos %}<img src="/photos/{{ p.public_id }}" alt="Photo of {{ business.name }}" class="img-thumbnail mr-2" style="max-width:220px">{% endfor %}
+{% if business.lat %}<iframe title="Map" class="w-100 my-3" height="260" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox={{ (business.lng | float) - 0.008 }},{{ (business.lat | float) - 0.005 }},{{ (business.lng | float) + 0.008 }},{{ (business.lat | float) + 0.005 }}&marker={{ business.lat }},{{ business.lng }}"></iframe>{% endif %}
+{% if hours.length %}<h2 class="h4">Hours</h2><ul>{% for h in hours %}<li {% if h.day == today %}class="font-weight-bold"{% endif %}>{{ ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][h.day] }}: {{ h.opens }} to {{ h.closes }}</li>{% endfor %}</ul>{% endif %}
 <h2 class="h4 mt-4">Products and services</h2>
-{% for l in listings %}<article class="card card-body mb-2">{{ l.name }} ({{ l.kind }}): <strong>{{ l.price | money }}</strong></article>
-{% else %}<p>Nothing listed yet.</p>{% endfor %}
-<h2 class="h4 mt-4">Open jobs</h2>
-{% for j in jobs %}<article class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a></article>
-{% else %}<p>No openings.</p>{% endfor %}
+{% for l in listings %}<div class="card card-body mb-2">{{ l.name }} ({{ l.kind }}): {{ l.price | money }}</div>{% else %}<p>Nothing listed yet.</p>{% endfor %}
+<h2 class="h4 mt-4" id="jobs">Open jobs</h2>
+{% for j in jobs %}<div class="card card-body mb-2"><a href="/jobs/{{ j.public_id }}">{{ j.title }}</a>{{ j.salary }}</div>{% else %}<p>No openings.</p>{% endfor %}
+<h2 class="h4 mt-4">Reviews</h2>
+{% for r in reviews %}<article class="card card-body mb-2"><strong>{{ r.rating }}★ {{ r.name }} <span class="badge badge-secondary">{{ r.kind }}</span></strong><p class="body">{{ r.body }}</p>
+{% if r.response %}<blockquote class="border-left pl-3"><strong>Owner:</strong> {{ r.response }}</blockquote>{% endif %}
+<div>{{ button('/reviews/' + r.public_id + '/vote', 'Helpful (' + r.helpful + ')', 'secondary', 'vote', 'helpful') }} {{ button('/reviews/' + r.public_id + '/vote', 'Cool (' + r.cool + ')', 'secondary', 'vote', 'cool') }}</div></article>
+{% else %}<p>No reviews yet.</p>{% endfor %}
+{% if user and not owner %}<form method="post" action="/business/{{ business.public_id }}/reviews" class="mt-3">
+  <label class="d-block">I am writing as <select class="form-control" name="kind"><option value="customer">a customer</option><option value="employee">an employee</option><option value="applicant">an applicant</option></select></label>
+  <label class="d-block">Stars <select class="form-control" name="rating">{% for n in [5,4,3,2,1] %}<option>{{ n }}</option>{% endfor %}</select></label>
+  <label class="d-block">Review <textarea class="form-control" name="body" maxlength="3000" required></textarea></label>
+  <div hidden><input name="fax" tabindex="-1" autocomplete="off"></div><button class="btn btn-primary">Post review</button></form>{% endif %}
+{% if user and not business.user_id %}<form method="post" action="/business/{{ business.public_id }}/claim" class="mt-4">
+  <label class="d-block">Own this business? Tell us how we can verify it <textarea class="form-control" name="proof" maxlength="500" required></textarea></label>
+  <button class="btn btn-outline-primary">Claim this business</button></form>{% endif %}
 {% endblock %}
